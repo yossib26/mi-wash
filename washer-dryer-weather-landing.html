@@ -62,21 +62,21 @@
   /* numbers such as ≤3% or 30+ must keep their own order inside RTL text */
   .stat strong,.big,.num b{unicode-bidi:plaintext}
 
-  /* product illustration */
-  .machine{width:250px;aspect-ratio:600/850;margin:52px auto 44px;background:linear-gradient(180deg,#ffffff,#e9ebee);border-radius:22px;box-shadow:0 40px 80px -20px rgba(0,0,0,.45),inset 0 -2px 0 rgba(0,0,0,.05);position:relative}
-  .hero.light .machine{box-shadow:0 40px 80px -24px rgba(0,0,0,.25),inset 0 -2px 0 rgba(0,0,0,.05)}
-  .machine .panel{position:absolute;top:4.5%;left:7%;right:7%;height:9%;display:flex;align-items:center;justify-content:space-between;padding:0 4%;border-bottom:1px solid #e1e3e6}
-  .machine .screen{height:52%;padding:0 10px;border-radius:5px;background:#15191e;color:#9fe6ff;font-size:10px;letter-spacing:.5px;display:flex;align-items:center;font-weight:500;direction:ltr}
-  .machine .knob{width:13%;aspect-ratio:1;border-radius:50%;background:linear-gradient(145deg,#f4f5f7,#cfd3d8);box-shadow:0 1px 2px rgba(0,0,0,.2)}
-  .machine .door{position:absolute;top:24%;left:50%;transform:translateX(-50%);width:78%;aspect-ratio:1;border-radius:50%;background:conic-gradient(from 210deg,#d9dde2,#f7f8f9,#b9bfc6,#eef0f2,#d9dde2);padding:7%;box-shadow:0 6px 14px rgba(0,0,0,.18)}
-  .machine .glass{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 50% 55%,#3e4a57,#151a20 72%);overflow:hidden;position:relative;box-shadow:inset 0 0 0 3px #2a3038}
-  .machine .drum{position:absolute;inset:14%;border-radius:50%;animation:spin 5s linear infinite}
-  .machine .drum i{position:absolute;width:40%;height:30%;border-radius:45%;opacity:.85}
-  .machine .drum i:nth-child(1){top:14%;left:22%;background:#c7d0d9}
-  .machine .drum i:nth-child(2){top:50%;left:48%;background:#8d9fb1}
-  .machine .drum i:nth-child(3){top:46%;left:8%;background:#e4e8ec}
-  .machine .shine{position:absolute;inset:0;border-radius:50%;background:linear-gradient(135deg,rgba(255,255,255,.28),transparent 45%)}
-  @keyframes spin{to{transform:rotate(360deg)}}
+  /* product: official Xiaomi cutout (1600x1600 transparent PNG) + rotating drum layer.
+     Geometry in source-image pixels: body x382-1218 / y215-1390, drum hub centre (797,731), drum radius ~212. */
+  .machine{width:270px;aspect-ratio:836/1175;margin:48px auto 18px;position:relative}
+  .machine::after{content:"";position:absolute;left:4%;right:4%;bottom:-3%;height:7%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.4),transparent);filter:blur(4px);z-index:-1}
+  .hero.light .machine::after{background:radial-gradient(closest-side,rgba(0,0,0,.22),transparent)}
+  .machine .stage{position:absolute;width:191.388%;left:-45.694%;top:-18.298%;aspect-ratio:1}
+  .machine .stage>img{position:absolute;inset:0;width:100%;height:100%}
+  .machine .drum{position:absolute;left:36.5625%;top:32.4375%;width:26.5%;aspect-ratio:1;border-radius:50%;overflow:hidden;
+    -webkit-mask:radial-gradient(circle,#000 90%,transparent 100%);mask:radial-gradient(circle,#000 90%,transparent 100%)}
+  .machine .rot{position:absolute;inset:0;will-change:transform}
+  .machine .rot img{position:absolute;width:377.358%;left:-137.97%;top:-122.406%;max-width:none}
+  .machine .glare{position:absolute;inset:0;border-radius:50%;background:linear-gradient(140deg,rgba(255,255,255,.16),rgba(255,255,255,0) 38%),radial-gradient(circle at 50% 50%,transparent 62%,rgba(0,0,0,.28) 100%)}
+  .cycle{display:inline-flex;gap:8px;align-items:center;font-size:13px;color:var(--hs);margin-bottom:30px}
+  .cycle b{font-weight:500;color:var(--hi);direction:ltr;letter-spacing:.5px}
+  .cycle i{width:7px;height:7px;border-radius:50%;background:#3ccf6e;box-shadow:0 0 0 3px rgba(60,207,110,.2)}
 
   /* weather fx: kept subtle */
   .drop{position:absolute;top:-20px;width:1px;height:22px;background:linear-gradient(transparent,rgba(255,255,255,.45));animation:fall linear infinite}
@@ -169,8 +169,7 @@
     .hero h1{margin:16px auto 12px}
     .hero p.sub{font-size:17px}
     .cta{margin-top:24px}
-    .machine{width:170px;margin:40px auto 32px;border-radius:16px}
-    .machine .screen{font-size:8px;padding:0 6px}
+    .machine{width:180px;margin:36px auto 14px}
     .stats{padding:22px 0 32px}
     .stat{padding:0 6px}
     .stat strong{font-size:21px}
@@ -228,9 +227,12 @@
       <div class="price">החל מ־₪X,XXX · כולל משלוח והתקנה</div>
     </div>
     <div class="machine" aria-hidden="true">
-      <div class="panel"><div class="screen" id="screen">WASH+DRY</div><div class="knob"></div></div>
-      <div class="door"><div class="glass"><div class="drum"><i></i><i></i><i></i></div><div class="shine"></div></div></div>
+      <div class="stage">
+        <img src="https://i02.appmifile.com/867_operatorx_operatorx_opx/01/06/2026/4d771f820e0f11603dc6fcb8f8bb4ccb.png" alt="" fetchpriority="high">
+        <div class="drum"><div class="rot" id="drumRot"><img src="https://i02.appmifile.com/867_operatorx_operatorx_opx/01/06/2026/4d771f820e0f11603dc6fcb8f8bb4ccb.png" alt=""></div><div class="glare"></div></div>
+      </div>
     </div>
+    <div class="cycle" aria-live="off"><i></i><b id="screen">WASH+DRY</b><span>·</span><span id="phase">כביסה</span></div>
     <div class="stats" id="chips"></div>
   </div>
 </header>
@@ -400,6 +402,36 @@ function fx(mode){
   if(mode==="wind") for(let i=0;i<12;i++) add("gust",{top:Math.random()*100+"%",animationDuration:(1.4+Math.random()*1.6)+"s",animationDelay:(-Math.random()*3)+"s"});
   if(mode==="heat") add("ember",{});
 }
+/* drum simulation: the drum interior of the product photo is a separate rotating layer.
+   A cycle = tumble one way, pause, tumble back (x2), then a spin that ramps up and coasts down.
+   Drying programs tumble only, no spin. Paused when the hero is off-screen; static with reduced motion. */
+const drum=(()=>{
+  const el=$("drumRot"),label=$("phase");
+  const tumble=(dir,v)=>({d:4,lab:0,v:t=>dir*v*Math.sin(Math.PI*t)});   // t = 0..1 within the phase
+  const pause={d:.9,lab:0,v:()=>0};
+  const spin=[{d:3,lab:1,v:t=>1500*t*t},{d:3,lab:1,v:()=>1500},{d:3.5,lab:1,v:t=>1500*(1-t)*(1-t)},{d:1.2,lab:0,v:()=>0}];
+  let seq=[],name="כביסה",i=0,start=0,ang=0,last=0,on=true,raf=0;
+  function program(screen){
+    const dry=/^DRY/.test(screen),wash=[tumble(1,300),pause,tumble(-1,300),pause];
+    name=dry?"ייבוש":/^STEAM/.test(screen)?"ריענון באדים":/^QUICK/.test(screen)?"כביסה מהירה":"כביסה";
+    seq=dry?[tumble(1,200),pause,tumble(-1,200),pause]:[...wash,...wash,...spin];
+    i=0;start=performance.now();label.textContent=name;
+  }
+  function frame(now){
+    const dt=Math.min((now-last)/1000,.05);last=now;
+    let p=seq[i],t=(now-start)/1000/p.d;
+    if(t>=1){i=(i+1)%seq.length;start=now;p=seq[i];t=0;label.textContent=p.lab?"סחיטה":name}
+    const v=p.v(t);ang=(ang+v*dt)%360;
+    el.style.transform=`rotate(${ang}deg)`;
+    el.style.filter=Math.abs(v)>500?`blur(${Math.min((Math.abs(v)-500)/400,2.2).toFixed(2)}px)`:"";
+    raf=requestAnimationFrame(frame);
+  }
+  const run=()=>{if(on&&!raf&&!matchMedia("(prefers-reduced-motion:reduce)").matches){last=performance.now();raf=requestAnimationFrame(frame)}};
+  const stop=()=>{cancelAnimationFrame(raf);raf=0};
+  new IntersectionObserver(([e])=>{on=e.isIntersecting;on?run():stop()}).observe(el);
+  document.addEventListener("visibilitychange",()=>document.hidden?stop():run());
+  return {program:s=>{program(s);run()}};
+})();
 function setMode(mode){
   const m=M[mode];
   document.querySelectorAll(".demo button[data-mode]").forEach(b=>b.classList.toggle("on",b.dataset.mode===mode));
@@ -408,7 +440,7 @@ function setMode(mode){
   $("badgeIcon").innerHTML=svg(WI[mode]);
   $("badge").textContent=m.badge;$("title").innerHTML=m.title;$("sub").textContent=m.sub;
   $("chips").innerHTML=m.chips.map(c=>`<div class="stat"><strong>${c[0]}</strong><span>${c[1]}</span></div>`).join("");
-  $("screen").textContent=m.screen;$("finalTitle").textContent=m.final;
+  $("screen").textContent=m.screen;$("finalTitle").textContent=m.final;drum.program(m.screen);
   $("grid").innerHTML=m.order.map((k,i)=>{const f=F[k];return `<div class="card${i<m.hot?" hot":""}"><div class="ico">${svg(f.ico)}</div>${f.big?`<span class="big">${f.big}</span><span class="bigl">${f.bigl}</span>`:""}<h3>${f.h}</h3><p>${f.p}</p></div>`}).join("");
   const t=$("heroText");t.classList.remove("fade");void t.offsetWidth;t.classList.add("fade");
   fx(mode);

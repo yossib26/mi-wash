@@ -22,5 +22,6 @@ Modes: `rain`, `sun`, `calm`, `sharav` (dust), `humid`, `wind`, `heat`. Copy per
 - Replace the ipapi.co fallback with a working provider.
 - Production: do geo + weather server-side (CDN geo headers such as Cloudflare/Vercel, plus a per-city forecast cache refreshed hourly), and render the correct mode on first paint.
 - Check Open-Meteo licensing for commercial use (the free tier is non-commercial).
-- Placeholders: price (₪X,XXX), product photos, logo, dryer capacity. Verify all specs against the Israeli-market spec sheet.
+- Placeholders: price (₪X,XXX), logo, dryer capacity. Verify all specs against the Israeli-market spec sheet.
 - Add analytics: log the mode shown and conversions per mode.
+- Hero product image is hotlinked from Xiaomi's CDN (i02.appmifile.com, transparent 1600x1600 PNG). For production, self-host an approved asset; if the image changes, the drum overlay geometry in the `.machine` CSS (hub centre 797,731, radius 212 in source pixels) must be re-measured.
