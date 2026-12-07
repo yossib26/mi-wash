@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>אב־טיפוס · דף נחיתה מגיב למזג אוויר · מכונת כביסה ומייבש 8 ק"ג</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/heebo/index.css">
+<style>
+  :root{
+    --bg1:#1d2836; --bg2:#33465c; --ink:#fff; --soft:rgba(255,255,255,.75);
+    --accent:#ff6900; --card:#fff; --text:#1b1f24; --muted:#5d6670; --line:#e7e9ec;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Heebo Variable",Heebo,Arial,sans-serif;color:var(--text);background:#f6f7f8;line-height:1.55}
+  a{color:inherit}
+
+  /* demo toolbar */
+  .demo{position:sticky;top:0;z-index:50;background:#111;color:#fff;padding:10px 16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px}
+  .demo b{margin-left:8px;color:#ffb27a;font-weight:600}
+  .demo button{font:inherit;border:1px solid #444;background:#222;color:#ddd;border-radius:999px;padding:5px 12px;cursor:pointer}
+  .demo button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .demo .auto{margin-inline-start:auto;border-color:#ffb27a;color:#ffb27a}
+  .demo .note{font-size:12px;color:#aaa;width:100%}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;color:var(--ink);background:linear-gradient(160deg,var(--bg1),var(--bg2));transition:background .8s}
+  .fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  .hero .wrap{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;min-height:560px;padding-top:48px;padding-bottom:56px}
+  .badge{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.14);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.25);padding:6px 14px;border-radius:999px;font-size:14px}
+  .hero h1{font-size:clamp(32px,4.6vw,54px);line-height:1.12;font-weight:800;margin:18px 0 14px;letter-spacing:-.5px}
+  .hero p.sub{font-size:19px;color:var(--soft);max-width:560px}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 30px}
+  .chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:10px 14px;min-width:120px}
+  .chip strong{display:block;font-size:22px;font-weight:800}
+  .chip span{font-size:13px;color:var(--soft)}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:14px 28px;border-radius:999px;font-size:17px;box-shadow:0 8px 24px rgba(255,105,0,.35)}
+  .btn.ghost{background:transparent;border:1.5px solid rgba(255,255,255,.6);box-shadow:none}
+  .price{font-size:14px;color:var(--soft)}
+  .fade{animation:fade .6s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  /* washer illustration */
+  .machine{justify-self:center;width:min(320px,80%);aspect-ratio:600/850;background:linear-gradient(#fbfbfb,#e9ebee);border-radius:26px;box-shadow:0 30px 60px rgba(0,0,0,.35);position:relative}
+  .machine .panel{position:absolute;top:5%;left:8%;right:8%;height:10%;border-radius:10px;background:#f0f1f3;display:flex;align-items:center;justify-content:space-between;padding:0 6%}
+  .machine .screen{width:45%;height:55%;border-radius:6px;background:#1b1f24;color:#7fe0ff;font-size:12px;display:flex;align-items:center;justify-content:center;font-weight:600;direction:ltr}
+  .machine .knob{width:14%;aspect-ratio:1;border-radius:50%;background:#d9dce0;box-shadow:inset 0 2px 4px rgba(0,0,0,.15)}
+  .machine .door{position:absolute;top:26%;left:50%;transform:translateX(-50%);width:76%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#cfd3d8 58%,#b8bdc4 60%,#e1e4e8 66%);display:flex;align-items:center;justify-content:center}
+  .machine .glass{width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8aa6bd,#2c3e50);overflow:hidden;position:relative}
+  .machine .drum{position:absolute;inset:8%;border-radius:50%;animation:spin 2.4s linear infinite}
+  .machine .drum i{position:absolute;width:38%;height:30%;border-radius:40%;opacity:.9}
+  .machine .drum i:nth-child(1){top:12%;left:20%;background:#ff8a3d}
+  .machine .drum i:nth-child(2){top:50%;left:48%;background:#e9f0f6}
+  .machine .drum i:nth-child(3){top:44%;left:6%;background:#5cc0ff}
+  .machine .steam{position:absolute;inset:0;background:radial-gradient(circle at 50% 70%,rgba(255,255,255,.5),transparent 60%);animation:pulse 3s ease-in-out infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes pulse{50%{opacity:.25}}
+
+  /* weather fx */
+  .drop{position:absolute;top:-20px;width:2px;height:18px;background:linear-gradient(transparent,rgba(255,255,255,.7));animation:fall linear infinite}
+  @keyframes fall{to{transform:translateY(720px)}}
+  .sun{position:absolute;top:-120px;left:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(255,236,170,.95),rgba(255,200,90,.3) 45%,transparent 70%);animation:pulse 6s ease-in-out infinite}
+  .dust{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 40%,rgba(255,220,160,.35),transparent 60%),radial-gradient(ellipse at 80% 70%,rgba(200,150,90,.35),transparent 60%);animation:drift 12s ease-in-out infinite alternate}
+  .mist{position:absolute;left:-30%;width:160%;height:120px;border-radius:50%;background:rgba(255,255,255,.12);filter:blur(20px);animation:drift 14s ease-in-out infinite alternate}
+  .gust{position:absolute;height:2px;width:180px;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);animation:gust linear infinite}
+  .sock{position:absolute;font-size:30px;animation:gust 5s linear infinite}
+  @keyframes drift{to{transform:translateX(8%)}}
+  @keyframes gust{from{transform:translateX(120vw)}to{transform:translateX(-30vw)}}
+  .heat{position:absolute;inset:0;background:linear-gradient(transparent 60%,rgba(255,120,40,.35));animation:pulse 4s ease-in-out infinite}
+
+  /* sections */
+  section.block{padding:72px 0}
+  .eyebrow{color:var(--accent);font-weight:700;font-size:14px;letter-spacing:.5px}
+  h2{font-size:clamp(26px,3.2vw,38px);font-weight:800;line-height:1.2;margin:6px 0 12px}
+  .lead{color:var(--muted);font-size:18px;max-width:680px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;transition:transform .25s,box-shadow .25s,border-color .25s;position:relative}
+  .card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.08)}
+  .card.hot{border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,105,0,.12)}
+  .card.hot::after{content:"רלוונטי להיום";position:absolute;top:16px;left:16px;background:var(--accent);color:#fff;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px}
+  .ico{width:48px;height:48px;border-radius:14px;background:#fff1e8;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:14px}
+  .card h3{font-size:19px;margin-bottom:6px}
+  .card p{color:var(--muted);font-size:15px}
+  .big{font-size:34px;font-weight:800;color:var(--text);display:block;margin-bottom:2px}
+
+  /* split */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:36px}
+  .panelbox{border-radius:22px;padding:32px;background:#fff;border:1px solid var(--line)}
+  .panelbox.dark{background:#1b1f24;color:#fff;border:none}
+  .panelbox.dark p,.panelbox.dark li{color:#c5cbd2}
+  .panelbox ul{list-style:none;margin-top:14px;display:grid;gap:10px}
+  .panelbox li{padding-inline-start:26px;position:relative}
+  .panelbox li::before{content:"✓";position:absolute;inset-inline-start:0;color:var(--accent);font-weight:800}
+
+  /* timeline */
+  .day{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:36px}
+  .slot{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}
+  .slot .t{font-weight:800;font-size:22px;color:var(--accent);direction:ltr;text-align:right}
+  .slot h4{margin:6px 0 4px;font-size:16px}
+  .slot p{font-size:14px;color:var(--muted)}
+
+  .final{background:#1b1f24;color:#fff;border-radius:28px;padding:48px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+  .final p{color:#c5cbd2}
+  .notes{font-size:12px;color:#8a929b;padding:32px 0 60px}
+  .notes ol{padding-inline-start:18px;display:grid;gap:4px;margin-top:8px}
+  .proto{background:#fff6d6;color:#6b5400;text-align:center;font-size:13px;padding:8px}
+
+  @media (max-width:860px){
+    .hero .wrap{grid-template-columns:1fr;min-height:auto}
+    .machine{width:200px;order:-1}
+    .grid,.split,.day{grid-template-columns:1fr}
+    .final{padding:32px}
+  }
+</style>
+</head>
+<body>
+
+<div class="demo" role="toolbar" aria-label="מצבי הדגמה">
+  <b>מצב הדגמה · מזג אוויר:</b>
+  <button data-mode="rain">🌧 גשם</button>
+  <button data-mode="sun">☀️ שמש</button>
+  <button data-mode="calm">🌤 נעים</button>
+  <button data-mode="sharav">🌫 שרב</button>
+  <button data-mode="humid">💧 לחות</button>
+  <button data-mode="wind">💨 רוח</button>
+  <button data-mode="heat">🔥 גל חום</button>
+  <button class="auto" id="auto">📍 זהה שוב לפי IP</button>
+  <div class="note" id="autoNote">מזהה מיקום לפי כתובת IP...</div>
+</div>
+<div class="proto">אב־טיפוס להצגה פנימית · מחיר, תמונות מוצר ומיתוג סופי יתווספו בהמשך</div>
+
+<header class="hero" id="hero">
+  <div class="fx" id="fx"></div>
+  <div class="wrap">
+    <div id="heroText">
+      <span class="badge" id="badge"></span>
+      <h1 id="title"></h1>
+      <p class="sub" id="sub"></p>
+      <div class="chips" id="chips"></div>
+      <div class="cta">
+        <a href="#buy" class="btn">לרכישה</a>
+        <a href="#features" class="btn ghost">כל היתרונות</a>
+        <span class="price">החל מ־₪X,XXX · משלוח והתקנה</span>
+      </div>
+    </div>
+    <div class="machine" aria-hidden="true">
+      <div class="panel"><div class="knob"></div><div class="screen" id="screen">WASH+DRY</div></div>
+      <div class="door"><div class="glass"><div class="drum"><i></i><i></i><i></i></div><div class="steam"></div></div></div>
+    </div>
+  </div>
+</header>
+
+<section class="block" id="features">
+  <div class="wrap">
+    <div class="eyebrow">מכונת כביסה ומייבש 8 ק"ג · Mijia Front Load Washer Dryer</div>
+    <h2>מכונה אחת. כביסה, ייבוש ואדים.</h2>
+    <p class="lead">כל מה שהייתם צריכים שני מכשירים בשבילו, בגוף אחד צר שנכנס לארון. היתרונות שמסומנים הם הרלוונטיים במיוחד למזג האוויר היום.</p>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="block" style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow">יום של כביסה</div>
+    <h2>היא עובדת לפי הלו"ז שלכם, לא לפי מזג האוויר</h2>
+    <div class="day">
+      <div class="slot"><div class="t">23:00</div><h4>מתזמנים לפני השינה</h4><p>הפעלה מושהית עד 24 שעות, מהכפתור או מהאפליקציה.</p></div>
+      <div class="slot"><div class="t">03:00</div><h4>מכבסת בשקט</h4><p>מתלה כפול ו־4 בולמי זעזועים לפעולה יציבה ושקטה יותר.</p></div>
+      <div class="slot"><div class="t">05:30</div><h4>מייבשת עד הסוף</h4><p>חיישנים מדויקים מסיימים את המחזור כשהבגדים יבשים, בלי ייבוש־יתר.</p></div>
+      <div class="slot"><div class="t">07:00</div><h4>לובשים</h4><p>שכחתם להוציא? "ריענון וריפוי" מסובב את התוף כדי שהבגדים לא יקבלו ריח.<sup>10</sup></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" style="padding-top:0">
+  <div class="wrap">
+    <div class="split">
+      <div class="panelbox dark">
+        <div class="eyebrow">חכמה</div>
+        <h2 style="font-size:28px">שלט רחוק בכיס</h2>
+        <p>שליטה מלאה דרך אפליקציית Xiaomi Home:</p>
+        <ul>
+          <li>הפעלה ובחירת תוכנית מכל מקום</li>
+          <li>המלצות תוכנית לפי הרגלי השימוש</li>
+          <li>עדכוני תוכנה (OTA) עם תוכניות ותכונות חדשות</li>
+          <li>תוכנית "My Time": קובעים בעצמכם זמן, טמפרטורה ושטיפות</li>
+        </ul>
+      </div>
+      <div class="panelbox">
+        <div class="eyebrow">שקט נפשי</div>
+        <h2 style="font-size:28px">אחריות שמדברת בעד עצמה</h2>
+        <ul>
+          <li><b>2 שנות אחריות</b> על כל החלקים</li>
+          <li><b>12 שנות אחריות</b> על מנוע האינוורטר</li>
+          <li>מנהרת ייבוש מנירוסטה וניקוי תוף בטמפרטורה גבוהה</li>
+          <li>אטם דלת אנטי־בקטריאלי ושטיפת דלת אוטומטית<sup>15</sup></li>
+          <li>זוכת פרס העיצוב iF Design Award 2024</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="buy" style="padding-top:0">
+  <div class="wrap">
+    <div class="final">
+      <div>
+        <h2 style="margin:0 0 6px" id="finalTitle">מוכנים לכביסה שלא תלויה בתחזית?</h2>
+        <p>מכונת כביסה ומייבש 8 ק"ג · משלוח, התקנה ופינוי מכונה ישנה</p>
+      </div>
+      <a href="#" class="btn">להזמנה ›</a>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap notes">
+  <b>הערות (על פי אתר היצרן):</b>
+  <ol>
+    <li>חסכונית ב־30% בכביסה ביחס לסף המינימלי של דירוג A לפי תקנה האירופית 2019/2014. בדיקת DEKRA. לא מהווה תווית אנרגיה רשמית.</li>
+    <li>בדיקת TÜV SÜD לפי IEC/PAS 62958:2015 בתנאי מעבדה, בתוכנית Hygiene. התוצאות בפועל עשויות להשתנות.</li>
+    <li>15 דקות: לעומסים קלים של 1–2 ק"ג. נתוני מעבדות Xiaomi.</li>
+    <li>30+ תוכניות: 14 בלוח הבקרה ו־16 נוספות באפליקציה.</li>
+    <li>535 מ"מ: מהנקודה האחורית הבולטת ביותר ועד חזית הדלת.</li>
+    <li>ייבוש חכם: נבדק לפי IEC 61121, לחות שיורית ≤3%. התוצאות תלויות בטמפרטורת הסביבה.</li>
+  </ol>
+  <p style="margin-top:10px">התמונות והאיורים להמחשה בלבד. יש לוודא את כל הנתונים מול המפרט הרשמי לשוק הישראלי לפני העלייה לאוויר.</p>
+</footer>
+
+<script>
+const F = {
+  washdry:{ico:"🔄",h:"מכבסת ומייבשת במחזור אחד",p:"לחיצה אחת: מכניסים בגדים מלוכלכים, מוציאים בגדים מוכנים ללבישה. בלי מתלה ובלי לחכות לשמש."},
+  smartdry:{ico:"🌡️",h:"ייבוש חכם שיודע מתי לעצור",p:"חיישנים מדויקים שולטים בטמפרטורה ובזמן, ומסיימים כשהבגדים יבשים. רכים, בלי ייבוש־יתר.",big:"≤3%",bigl:"לחות שיורית"},
+  steam:{ico:"♨️",h:"אדים שמנטרלים חיידקים",p:"אדים בטמפרטורה גבוהה חודרים לסיבים ומסלקים חיידקים וקרדית בלי לפגוע בבד.",big:"99.99%",bigl:"הסרת חיידקים²"},
+  quick:{ico:"⚡",h:"כביסה מהירה של 15 דקות",p:"לכביסה היומיומית הקטנה: חולצה לפגישה או בגדי ספורט אחרי אימון.",big:"15 דק'",bigl:"לעומס קל³"},
+  energy:{ico:"🍃",h:"חסכונית יותר בחשמל ובמים",p:"30% יותר יעילה מסף דירוג A, וחיישן משקל מתאים את כמות המים ואת זמן המחזור לכמות הכביסה.",big:"30%",bigl:"יעילות מעל סף A¹"},
+  slim:{ico:"📐",h:"צרה ונכנסת לארון",p:"עומק של 535 מ\"מ בלבד: נכנסת לנישה בלי לבלוט. מכשיר אחד במקום מכונה ומייבש.",big:"535",bigl:"מ\"מ עומק⁵"},
+  refresh:{ico:"🌸",h:"ריענון באדים",p:"מסלקים אבק וריחות מ־1 עד 3 חולצות בלי כביסה מלאה. יש גם תוכנית ארומתרפיה לריח רענן."},
+  quiet:{ico:"🌙",h:"שקטה מספיק לכביסת לילה",p:"מתלה כפול ו־4 בולמי זעזועים, הפעלה מושהית עד 24 שעות ותאורת תוף."},
+  programs:{ico:"🎛️",h:"יותר מ־30 תוכניות",p:"מסך מגע צבעוני ורחב, ותוכניות ייעודיות כמו בגדי תינוקות ולבשה תחתונה.",big:"30+",bigl:"תוכניות⁴"}
+};
+
+const M = {
+  rain:{bg:["#1d2836","#3b5068"],badge:"🌧 תל אביב · 14° · גשם ב־3 הימים הקרובים",title:"3 ימי גשם בדרך.<br>הכביסה שלך לא צריכה לחכות.",sub:"מכבסת ומייבשת במחזור אחד. מכניסים בגדים מלוכלכים, מוציאים בגדים מוכנים ללבישה, ולא משנה מה קורה בחוץ.",chips:[["Wash+Dry","במחזור אחד"],["≤3%","לחות שיורית"],["99.99%","הסרת חיידקים"]],order:["washdry","smartdry","steam","quiet","slim","energy","quick","refresh","programs"],hot:3,screen:"DRY 5:30",final:"מוכנים לכביסה שלא תלויה בתחזית?"},
+  sun:{bg:["#ff9a3c","#ffcf6b"],badge:"☀️ תל אביב · 24° · שמש",title:"יום מושלם לתלות כביסה.<br>ובשביל כל השאר יש את זה.",sub:"אם מתחשק לתלות, תלו. בשאר הזמן: 15 דקות כביסה מהירה, אדים שמנטרלים חיידקים, ומייבש מוכן לימים שהשמש פחות מפרגנת.",chips:[["15 דק'","כביסה מהירה"],["99.99%","הסרת חיידקים"],["30%","יעילות מעל סף A"]],order:["quick","steam","energy","washdry","programs","refresh","smartdry","slim","quiet"],hot:3,screen:"QUICK 0:15",final:"היום תולים. מחר? מוכנים לכל תחזית."},
+  calm:{bg:["#4a7fa8","#8fb8d6"],badge:"🌤 תל אביב · 20° · נעים",title:"יום רגוע.<br>זמן טוב לשדרג את הכביסה.",sub:"מכונת כביסה ומייבש בגוף אחד צר: פחות מכשירים, פחות מקום ופחות תלות במרפסת.",chips:[["2 ב־1","כביסה וייבוש"],["535 מ\"מ","נכנסת לארון"],["30+","תוכניות"]],order:["washdry","slim","steam","programs","energy","quick","smartdry","refresh","quiet"],hot:2,screen:"READY",final:"מכשיר אחד במקום שניים. הזמינו עכשיו."},
+  sharav:{bg:["#a8774a","#d9b48a"],badge:"🌫 באר שבע · 29° · שרב ואובך",title:"אבק באוויר?<br>הכביסה נשארת בפנים, נקייה ויבשה.",sub:"בימי שרב כביסה שתלויה בחוץ חוזרת מאובקת. כאן היא עוברת כביסה, ייבוש וריענון באדים בלי לצאת מהבית.",chips:[["0","אבק על הכביסה"],["Wash+Dry","במחזור אחד"],["אדים","ריענון ונטרול ריחות"]],order:["washdry","refresh","steam","smartdry","slim","quick","energy","quiet","programs"],hot:3,screen:"STEAM",final:"שרב בחוץ, כביסה נקייה בפנים."},
+  humid:{bg:["#2f6f78","#6fb2b4"],badge:"💧 חיפה · 26° · לחות 85%",title:"שמש בחוץ,<br>ועדיין המגבות לחות?",sub:"זו לא השמש, זו הלחות. במישור החוף כביסה יכולה להתייבש יום שלם ולקבל ריח. ייבוש חכם מסיים כשהיא באמת יבשה.",chips:[["≤3%","לחות שיורית"],["אוטומטי","עוצר כשיבש"],["99.99%","הסרת חיידקים"]],order:["smartdry","washdry","steam","refresh","quiet","energy","slim","quick","programs"],hot:3,screen:"DRY 3:10",final:"נגמרו המגבות עם הריח של הלחות."},
+  wind:{bg:["#3d4f6b","#7d93b0"],badge:"💨 ירושלים · 11° · רוחות חזקות",title:"היום הגרביים<br>עפות לשכנים.",sub:"רוח חזקה, אטבים עפים וגרב אחת חסרה. או: מכונה אחת שמכבסת ומייבשת, וכל הגרביים חוזרות בזוגות.",chips:[["Wash+Dry","במחזור אחד"],["0","גרביים אבודות"],["24h","הפעלה מושהית"]],order:["washdry","smartdry","quiet","steam","slim","energy","quick","refresh","programs"],hot:3,screen:"WASH+DRY",final:"שמרו את הגרביים בזוגות."},
+  heat:{bg:["#c2412a","#f08a4b"],badge:"🔥 אילת · 41° · גל חום",title:"בחום הזה מכבסים כל יום.<br>שיהיה מהיר וחסכוני.",sub:"כביסה מהירה של 15 דקות לבגדי היום, יעילות של 30% מעל סף A, והפעלה בלילה כשקריר יותר.",chips:[["15 דק'","כביסה מהירה"],["30%","יעילות מעל סף A"],["24h","הפעלה מושהית"]],order:["quick","energy","quiet","refresh","steam","programs","washdry","smartdry","slim"],hot:3,screen:"QUICK 0:15",final:"כביסה יומית בלי לחשוב פעמיים."}
+};
+
+const $=id=>document.getElementById(id);
+function fx(mode){
+  const box=$("fx");box.innerHTML="";
+  const add=(cls,css,txt)=>{const d=document.createElement("div");d.className=cls;Object.assign(d.style,css);if(txt)d.textContent=txt;box.appendChild(d)};
+  if(mode==="rain") for(let i=0;i<90;i++) add("drop",{left:Math.random()*100+"%",animationDuration:(.5+Math.random()*.5)+"s",animationDelay:(-Math.random()*2)+"s"});
+  if(mode==="sun"||mode==="heat") add("sun",{});
+  if(mode==="heat") add("heat",{});
+  if(mode==="calm"){add("sun",{opacity:.45});for(let i=0;i<3;i++)add("mist",{top:(15+i*28)+"%",animationDelay:(-i*4)+"s"})}
+  if(mode==="sharav") add("dust",{});
+  if(mode==="humid") for(let i=0;i<4;i++) add("mist",{top:(10+i*22)+"%",animationDelay:(-i*3)+"s"});
+  if(mode==="wind"){for(let i=0;i<14;i++)add("gust",{top:Math.random()*100+"%",animationDuration:(1+Math.random()*1.5)+"s",animationDelay:(-Math.random()*3)+"s"});add("sock",{top:"22%"},"🧦")}
+}
+function setMode(mode){
+  const m=M[mode];
+  document.querySelectorAll(".demo button[data-mode]").forEach(b=>b.classList.toggle("on",b.dataset.mode===mode));
+  $("hero").style.background=`linear-gradient(160deg,${m.bg[0]},${m.bg[1]})`;
+  $("badge").textContent=m.badge;$("title").innerHTML=m.title;$("sub").textContent=m.sub;
+  $("chips").innerHTML=m.chips.map(c=>`<div class="chip"><strong>${c[0]}</strong><span>${c[1]}</span></div>`).join("");
+  $("screen").textContent=m.screen;$("finalTitle").textContent=m.final;
+  $("grid").innerHTML=m.order.map((k,i)=>{const f=F[k];return `<div class="card${i<m.hot?" hot":""}"><div class="ico">${f.ico}</div>${f.big?`<span class="big">${f.big}</span><small style="color:#8a929b">${f.bigl}</small>`:""}<h3 style="margin-top:${f.big?8:0}px">${f.h}</h3><p>${f.p}</p></div>`}).join("");
+  const t=$("heroText");t.classList.remove("fade");void t.offsetWidth;t.classList.add("fade");
+  fx(mode);
+}
+document.querySelectorAll(".demo button[data-mode]").forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+
+/* auto: Open-Meteo (free, no key). Falls back gracefully. */
+function pick(w,dust){
+  const c=w.weather_code,t=w.temperature_2m,h=w.relative_humidity_2m,ws=w.wind_speed_10m;
+  if((c>=51&&c<=67)||(c>=80&&c<=99)||w.precipSoon) return "rain";
+  if(dust>=150) return "sharav";
+  if(ws>=35) return "wind";
+  if(t>=33) return "heat";
+  if(h>=78) return "humid";
+  if(c<=1&&t>=22) return "sun";
+  return "calm";
+}
+/* IP geolocation: no permission prompt. Tries two free providers, then falls back to Tel Aviv.
+   In production, replace with a server-side lookup (e.g. CDN geo headers) and pass lat/lon/city to the page. */
+async function getJSON(url,ms=4000){
+  const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);
+  try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw 0;return await r.json()}finally{clearTimeout(t)}
+}
+async function locateByIP(){
+  try{const j=await getJSON("https://get.geojs.io/v1/ip/geo.json");
+    if(j.latitude) return {lat:+j.latitude,lon:+j.longitude,city:j.city||j.region||j.country,src:"GeoJS"};}catch(e){}
+  try{const j=await getJSON("https://ipapi.co/json/");
+    if(j.latitude) return {lat:j.latitude,lon:j.longitude,city:j.city||j.region||j.country_name,src:"ipapi.co"};}catch(e){}
+  return {lat:32.08,lon:34.78,city:"תל אביב",src:"ברירת מחדל"};
+}
+const HE={"Tel Aviv":"תל אביב","Jerusalem":"ירושלים","Haifa":"חיפה","Beersheba":"באר שבע","Be'er Sheva":"באר שבע","Eilat":"אילת","Rishon LeZion":"ראשון לציון","Petah Tikva":"פתח תקווה","Ashdod":"אשדוד","Netanya":"נתניה","Holon":"חולון","Bnei Brak":"בני ברק","Ramat Gan":"רמת גן","Rehovot":"רחובות","Ashkelon":"אשקלון","Herzliya":"הרצליה","Kfar Saba":"כפר סבא","Ra'anana":"רעננה","Modiin":"מודיעין","Nazareth":"נצרת","Tiberias":"טבריה"};
+async function autoDetect(){
+  const note=$("autoNote");note.textContent="מזהה מיקום לפי כתובת IP...";
+  const loc=await locateByIP();
+  await run(loc.lat,loc.lon,HE[loc.city]||loc.city,loc.src);
+}
+async function run(lat,lon,label,src){
+  const note=$("autoNote");
+  {
+    try{
+      const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&daily=precipitation_probability_max&forecast_days=3&timezone=auto`);
+      const j=await r.json();const w=j.current;w.precipSoon=(j.daily.precipitation_probability_max||[]).some(p=>p>=60);
+      let dust=0;try{const a=await fetch(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&current=dust`);dust=(await a.json()).current.dust||0}catch(e){}
+      const mode=pick(w,dust);setMode(mode);
+      $("badge").textContent=`📍 ${label} · ${Math.round(w.temperature_2m)}° · לחות ${w.relative_humidity_2m}% · רוח ${Math.round(w.wind_speed_10m)} קמ"ש`;
+      note.textContent=`זוהה אוטומטית: ${label} (מיקום: ${src}) → מצב "${mode}". תחזית חיה מ־Open-Meteo. אפשר לעקוף ידנית בכפתורים.`;
+    }catch(e){setMode("calm");note.style.color="#ffb27a";
+      note.textContent=`⚠️ מיקום: ${label} (${src}) · התחזית לא נטענה: הסביבה הנוכחית חוסמת בקשות חיצוניות, ולכן מוצג המצב הניטרלי. בדפדפן רגיל (Chrome/Edge) או בשרת זה יעבוד.`;}
+  }
+}
+$("auto").onclick=autoDetect;
+
+setMode("calm");   // neutral while loading, so the page never shows a wrong-weather pitch
+autoDetect();      // runs on page load, no permission prompt
+</script>
+</body>
+</html>
