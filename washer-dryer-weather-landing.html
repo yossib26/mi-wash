@@ -17,13 +17,18 @@
   svg{display:block}
   .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
 
-  /* demo toolbar (internal only) */
-  .demo{background:#111;color:#fff;padding:8px 16px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:13px}
-  .demo b{margin-left:8px;color:#bbb;font-weight:500}
-  .demo button{font:inherit;border:1px solid #3a3a3a;background:transparent;color:#ccc;border-radius:999px;padding:4px 12px;cursor:pointer}
-  .demo button.on{background:#fff;border-color:#fff;color:#111}
-  .demo .auto{margin-inline-start:auto;border-color:#666}
-  .demo .note{font-size:12px;color:#999;width:100%}
+  /* demo mode switcher (internal only): centred in the hero, above the headline; follows the hero's light/dark theme */
+  .demo{display:flex;flex-direction:column;align-items:center;gap:8px;margin:0 auto 28px;position:relative;z-index:1}
+  .demo .lbl{font-size:12px;color:var(--hs);letter-spacing:.3px}
+  .demo .seg{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--seg);border:1px solid var(--hl);max-width:100%;overflow-x:auto;scrollbar-width:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .demo .seg::-webkit-scrollbar{display:none}
+  .demo button{font:inherit;font-size:14px;white-space:nowrap;border:0;background:transparent;color:var(--hi);border-radius:999px;padding:7px 15px;cursor:pointer;transition:background .2s,color .2s}
+  .demo button:hover{background:var(--hl)}
+  .demo button:focus-visible{outline:2px solid var(--hi);outline-offset:1px}
+  .demo button.on{background:var(--hi);color:var(--on)}
+  .demo .auto{border:1px dashed var(--hl2);margin-inline-start:4px}
+  .demo .note{font-size:12px;color:var(--hs);max-width:640px;text-align:center}
+  .demo .note.warn{color:var(--warn)}
   .proto{background:#f5f5f7;color:var(--muted);text-align:center;font-size:12px;padding:6px;border-bottom:1px solid var(--line)}
 
   /* product bar */
@@ -39,9 +44,9 @@
   .btn.ghost:hover{border-color:var(--hi)}
 
   /* hero */
-  .hero{--hi:#fff;--hs:rgba(255,255,255,.72);--hl:rgba(255,255,255,.18);--hl2:rgba(255,255,255,.5);
+  .hero{--hi:#fff;--hs:rgba(255,255,255,.72);--hl:rgba(255,255,255,.18);--hl2:rgba(255,255,255,.5);--seg:rgba(255,255,255,.08);--on:#191919;--warn:#ffb27a;
     position:relative;overflow:hidden;color:var(--hi);background:linear-gradient(180deg,#18202b,#2b3747);transition:background .8s,color .4s}
-  .hero.light{--hi:#191919;--hs:#55555a;--hl:rgba(0,0,0,.1);--hl2:rgba(0,0,0,.35)}
+  .hero.light{--hi:#191919;--hs:#55555a;--hl:rgba(0,0,0,.1);--hl2:rgba(0,0,0,.35);--seg:rgba(255,255,255,.55);--on:#fff;--warn:#b54708}
   .fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
   .hero .wrap{position:relative;text-align:center;padding-top:72px}
   .tag{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--hl);border-radius:999px;padding:6px 16px;font-size:14px;color:var(--hs)}
@@ -163,7 +168,9 @@
     .split{grid-template-columns:1fr}
   }
   @media (max-width:600px){
-    .demo b{display:none}
+    .demo{margin-bottom:22px}
+    .demo .seg{flex-wrap:wrap;justify-content:center;border-radius:20px}
+    .demo button{padding:6px 12px}
     .subnav .name{font-size:14px}
     .hero .wrap{padding-top:40px}
     .hero h1{margin:16px auto 12px}
@@ -186,19 +193,7 @@
 </head>
 <body>
 
-<div class="demo" role="toolbar" aria-label="מצבי הדגמה">
-  <b>מצב הדגמה · מזג אוויר:</b>
-  <button data-mode="rain">גשם</button>
-  <button data-mode="sun">שמש</button>
-  <button data-mode="calm">נעים</button>
-  <button data-mode="sharav">שרב</button>
-  <button data-mode="humid">לחות</button>
-  <button data-mode="wind">רוח</button>
-  <button data-mode="heat">גל חום</button>
-  <button class="auto" id="auto">זהה שוב לפי IP</button>
-  <div class="note" id="autoNote">מזהה מיקום לפי כתובת IP...</div>
-</div>
-<div class="proto">אב־טיפוס להצגה פנימית · מחיר, תמונות מוצר ומיתוג סופי יתווספו בהמשך</div>
+<div class="proto">אב־טיפוס להצגה פנימית · מחיר ומיתוג סופי יתווספו בהמשך</div>
 
 <div class="subnav">
   <div class="wrap">
@@ -216,6 +211,20 @@
 <header class="hero" id="overview">
   <div class="fx" id="fx"></div>
   <div class="wrap">
+    <div class="demo" role="toolbar" aria-label="מצבי הדגמה">
+      <span class="lbl">מצב הדגמה · בחרו מזג אוויר</span>
+      <div class="seg">
+        <button data-mode="rain">גשם</button>
+        <button data-mode="sun">שמש</button>
+        <button data-mode="calm">נעים</button>
+        <button data-mode="sharav">שרב</button>
+        <button data-mode="humid">לחות</button>
+        <button data-mode="wind">רוח</button>
+        <button data-mode="heat">גל חום</button>
+        <button class="auto" id="auto">זיהוי לפי IP</button>
+      </div>
+      <div class="note" id="autoNote" aria-live="polite">מזהה מיקום לפי כתובת IP...</div>
+    </div>
     <div id="heroText">
       <span class="tag"><span id="badgeIcon"></span><span id="badge"></span></span>
       <h1 id="title"></h1>
@@ -486,9 +495,9 @@ async function run(lat,lon,label,src){
     const mode=pick(w,dust);setMode(mode);
     $("badgeIcon").innerHTML=svg(WI.pin);
     $("badge").textContent=`${label} · ${Math.round(w.temperature_2m)}° · לחות ${w.relative_humidity_2m}% · רוח ${Math.round(w.wind_speed_10m)} קמ"ש`;
-    note.style.color="";
+    note.classList.remove("warn");
     note.textContent=`זוהה אוטומטית: ${label} (מיקום: ${src}) → מצב "${mode}". תחזית חיה מ־Open-Meteo. אפשר לעקוף ידנית בכפתורים.`;
-  }catch(e){setMode("calm");note.style.color="#ffb27a";
+  }catch(e){setMode("calm");note.classList.add("warn");
     note.textContent=`מיקום: ${label} (${src}) · התחזית לא נטענה: הסביבה הנוכחית חוסמת בקשות חיצוניות, ולכן מוצג המצב הניטרלי. בדפדפן רגיל (Chrome/Edge) או בשרת זה יעבוד.`;}
 }
 $("auto").onclick=autoDetect;
