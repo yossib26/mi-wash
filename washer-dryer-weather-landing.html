@@ -221,6 +221,7 @@
         <button data-mode="humid">לחות</button>
         <button data-mode="wind">רוח</button>
         <button data-mode="heat">גל חום</button>
+        <button class="auto" id="precise">מיקום מדויק</button>
         <button class="auto" id="auto">זיהוי לפי IP</button>
       </div>
       <div class="note" id="autoNote" aria-live="polite">מזהה מיקום לפי כתובת IP...</div>
@@ -483,29 +484,61 @@ async function locateByIP(){
   return {lat:32.08,lon:34.78,city:"תל אביב",src:"ברירת מחדל"};
 }
 const HE={"Tel Aviv":"תל אביב","Jerusalem":"ירושלים","Haifa":"חיפה","Beersheba":"באר שבע","Be'er Sheva":"באר שבע","Eilat":"אילת","Rishon LeZion":"ראשון לציון","Petah Tikva":"פתח תקווה","Ashdod":"אשדוד","Netanya":"נתניה","Holon":"חולון","Bnei Brak":"בני ברק","Ramat Gan":"רמת גן","Rehovot":"רחובות","Ashkelon":"אשקלון","Herzliya":"הרצליה","Kfar Saba":"כפר סבא","Ra'anana":"רעננה","Modiin":"מודיעין","Nazareth":"נצרת","Tiberias":"טבריה"};
+/* city name in Hebrew from coordinates (BigDataCloud client API: free, no key, meant for browser use) */
+async function cityName(lat,lon){
+  try{const j=await getJSON(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=he`);
+    return j.city||j.locality||j.principalSubdivision||null}catch(e){return null}
+}
+/* precise location: browser geolocation (GPS / Wi-Fi). Prompts only when the visitor clicks the button. */
+function locateByDevice(){
+  return new Promise((ok,fail)=>{
+    if(!navigator.geolocation) return fail(new Error("unsupported"));
+    navigator.geolocation.getCurrentPosition(p=>ok({lat:p.coords.latitude,lon:p.coords.longitude,acc:p.coords.accuracy}),fail,{enableHighAccuracy:false,timeout:10000,maximumAge:600000});
+  });
+}
+let job=0;   // only the latest location request may update the page (IP and precise can overlap)
+async function preciseDetect(){
+  const my=++job;
+  const note=$("autoNote");note.classList.remove("warn");note.textContent="מבקש הרשאת מיקום מהדפדפן...";
+  try{
+    const p=await locateByDevice();
+    note.textContent="מאתר את שם העיר...";
+    const city=await cityName(p.lat,p.lon)||"המיקום שלך";
+    await run(my,p.lat,p.lon,city,`מדויק, ±${p.acc<1000?Math.round(p.acc)+" מ'":Math.round(p.acc/1000)+' ק"מ'}`);
+  }catch(e){
+    if(my!==job) return;
+    note.classList.add("warn");
+    note.textContent=e&&e.code===1?"הגישה למיקום נחסמה. אפשר לאשר אותה בהגדרות הדפדפן, או להמשיך עם המיקום המשוער לפי IP.":"לא הצלחנו לאתר מיקום מדויק. מוצג המיקום המשוער לפי IP.";
+  }
+}
 async function autoDetect(){
+  const my=++job;
   const note=$("autoNote");note.textContent="מזהה מיקום לפי כתובת IP...";
   const loc=await locateByIP();
-  await run(loc.lat,loc.lon,HE[loc.city]||loc.city,loc.src);
+  const name=HE[loc.city]||(loc.src!=="ברירת מחדל"&&await cityName(loc.lat,loc.lon))||loc.city;
+  await run(my,loc.lat,loc.lon,name,loc.src==="ברירת מחדל"?loc.src:`משוער לפי IP, ${loc.src}`);
 }
-async function run(lat,lon,label,src){
+async function run(my,lat,lon,label,src){
   const note=$("autoNote");
   try{
     const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&daily=precipitation_probability_max&forecast_days=3&timezone=auto`);
     const j=await r.json();const w=j.current;w.precipSoon=(j.daily.precipitation_probability_max||[]).some(p=>p>=60);
     let dust=0;try{const a=await fetch(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&current=dust`);dust=(await a.json()).current.dust||0}catch(e){}
+    if(my!==job) return;
     const mode=pick(w,dust);setMode(mode);
     $("badgeIcon").innerHTML=svg(WI.pin);
     $("badge").textContent=`${label} · ${Math.round(w.temperature_2m)}° · לחות ${w.relative_humidity_2m}% · רוח ${Math.round(w.wind_speed_10m)} קמ"ש`;
     note.classList.remove("warn");
-    note.textContent=`זוהה אוטומטית: ${label} (מיקום: ${src}) → מצב "${mode}". תחזית חיה מ־Open-Meteo. אפשר לעקוף ידנית בכפתורים.`;
-  }catch(e){setMode("calm");note.classList.add("warn");
+    note.textContent=`זוהה: ${label} (${src}) → מצב "${mode}". תחזית חיה מ־Open-Meteo.${/IP/.test(src)?" המיקום לא מדויק? לחצו \"מיקום מדויק\".":""}`;
+  }catch(e){if(my!==job) return;setMode("calm");note.classList.add("warn");
     note.textContent=`מיקום: ${label} (${src}) · התחזית לא נטענה: הסביבה הנוכחית חוסמת בקשות חיצוניות, ולכן מוצג המצב הניטרלי. בדפדפן רגיל (Chrome/Edge) או בשרת זה יעבוד.`;}
 }
 $("auto").onclick=autoDetect;
+$("precise").onclick=preciseDetect;
 
 setMode("calm");   // neutral while loading, so the page never shows a wrong-weather pitch
-autoDetect();      // runs on page load, no permission prompt
+/* on load: IP (no prompt). If the visitor already granted location access on an earlier visit, refine to the precise location. */
+autoDetect().then(async()=>{try{if((await navigator.permissions.query({name:"geolocation"})).state==="granted") preciseDetect()}catch(e){}});
 </script>
 </body>
 </html>
