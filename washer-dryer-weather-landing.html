@@ -72,7 +72,7 @@
   .machine{width:270px;aspect-ratio:836/1175;margin:48px auto 18px;position:relative}
   .machine::after{content:"";position:absolute;left:4%;right:4%;bottom:-3%;height:7%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.4),transparent);filter:blur(4px);z-index:-1}
   .hero.light .machine::after{background:radial-gradient(closest-side,rgba(0,0,0,.22),transparent)}
-  .machine .stage{position:absolute;width:191.388%;left:-45.694%;top:-18.298%;aspect-ratio:1}
+  .machine .stage{position:absolute;width:191.388%;left:-45.694%;top:-18.298%;aspect-ratio:1;pointer-events:none}
   .machine .stage>img{position:absolute;inset:0;width:100%;height:100%}
   .machine .drum{position:absolute;left:36.5625%;top:32.4375%;width:26.5%;aspect-ratio:1;border-radius:50%;overflow:hidden;
     -webkit-mask:radial-gradient(circle,#000 90%,transparent 100%);mask:radial-gradient(circle,#000 90%,transparent 100%)}
@@ -413,13 +413,14 @@ function fx(mode){
 }
 /* drum simulation: the drum interior of the product photo is a separate rotating layer.
    A cycle = tumble one way, pause, tumble back (x2), then a spin that ramps up and coasts down.
-   Drying programs tumble only, no spin. Paused when the hero is off-screen; static with reduced motion. */
+   Drying programs tumble only, no spin. Paused when the hero is off-screen; static with reduced motion.
+   Every time the pointer enters the machine the direction flips (eased over ~0.3s, not an instant jump). */
 const drum=(()=>{
   const el=$("drumRot"),label=$("phase");
   const tumble=(dir,v)=>({d:4,lab:0,v:t=>dir*v*Math.sin(Math.PI*t)});   // t = 0..1 within the phase
   const pause={d:.9,lab:0,v:()=>0};
   const spin=[{d:3,lab:1,v:t=>1500*t*t},{d:3,lab:1,v:()=>1500},{d:3.5,lab:1,v:t=>1500*(1-t)*(1-t)},{d:1.2,lab:0,v:()=>0}];
-  let seq=[],name="כביסה",i=0,start=0,ang=0,last=0,on=true,raf=0;
+  let seq=[],name="כביסה",i=0,start=0,ang=0,last=0,on=true,raf=0,dir=1,mult=1;
   function program(screen){
     const dry=/^DRY/.test(screen),wash=[tumble(1,300),pause,tumble(-1,300),pause];
     name=dry?"ייבוש":/^STEAM/.test(screen)?"ריענון באדים":/^QUICK/.test(screen)?"כביסה מהירה":"כביסה";
@@ -430,7 +431,7 @@ const drum=(()=>{
     const dt=Math.min((now-last)/1000,.05);last=now;
     let p=seq[i],t=(now-start)/1000/p.d;
     if(t>=1){i=(i+1)%seq.length;start=now;p=seq[i];t=0;label.textContent=p.lab?"סחיטה":name}
-    const v=p.v(t);ang=(ang+v*dt)%360;
+    mult+=(dir-mult)*Math.min(dt*8,1);const v=p.v(t)*mult;ang=(ang+v*dt)%360;
     el.style.transform=`rotate(${ang}deg)`;
     el.style.filter=Math.abs(v)>500?`blur(${Math.min((Math.abs(v)-500)/400,2.2).toFixed(2)}px)`:"";
     raf=requestAnimationFrame(frame);
@@ -439,6 +440,7 @@ const drum=(()=>{
   const stop=()=>{cancelAnimationFrame(raf);raf=0};
   new IntersectionObserver(([e])=>{on=e.isIntersecting;on?run():stop()}).observe(el);
   document.addEventListener("visibilitychange",()=>document.hidden?stop():run());
+  document.querySelector(".machine").addEventListener("pointerenter",()=>{dir=-dir});
   return {program:s=>{program(s);run()}};
 })();
 function setMode(mode){
